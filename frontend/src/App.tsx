@@ -53,7 +53,8 @@ function App() {
     setLoading(true);
     setError(null);
     try {
-      const response = await axios.post<BondResult>('http://localhost:3000/bond/calculate', formData);
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+      const response = await axios.post<BondResult>(`${apiUrl}/bond/calculate`, formData);
       setResult(response.data);
     } catch (err: any) {
       setError(err.response?.data?.message || 'Failed to calculate bond yield. Ensure the backend is running.');
